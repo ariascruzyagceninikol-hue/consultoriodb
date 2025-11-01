@@ -1,0 +1,233 @@
+/* Estilos para módulo Finanzas */
+
+/* Contenedor de módulo */
+.module-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8ecf0;
+  margin-bottom: 20px;
+}
+
+/* Tabla */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 14px 16px;
+  color: #555;
+  font-weight: 700;
+  border-bottom: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td {
+
+/* Ensure date inputs match height/spacing of other fields */
+.field input[type="date"] {
+  height: 44px;
+  padding: 10px 14px;
+  line-height: 1.2;
+}
+  padding: 14px 16px;
+  border-bottom: 1px solid #e8ecf0;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Campos del formulario */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"],
+.field input[type="datetime-local"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Estilo específico para el icono del selector de fecha en WebKit */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 6px;
+  color: inherit;
+}
+
+/* Search input fallback */
+.search-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.search-input::placeholder { color: #a6afbf; }
+.search-input:focus { box-shadow: 0 10px 30px rgba(15,98,254,0.12); border-color: var(--color-primary); outline: none; }
+
+/* Buttons are defined globally in base.css to ensure exact, consistent appearance */
+
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-btn { display:inline-flex; align-items:center; gap:8px; }
+
+/* Header del módulo */
+.finances-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.finances-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Resumen financiero */
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: #fafbfc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+}
+
+.summary-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-card .amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.summary-card.positive .amount {
+  color: #10b981;
+}
+
+.summary-card.negative .amount {
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .table thead {
+    display: none;
+  }
+
+  .table tbody td {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .table tbody td:first-child {
+    padding-top: 14px;
+    font-weight: 700;
+    color: #7b3fe4;
+  }
+
+  .table tbody td:last-child {
+    padding-bottom: 14px;
+  }
+
+  .table tbody tr {
+    border-bottom: 2px solid #e8ecf0;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: auto;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .finance-summary {
+    grid-template-columns: 1fr;
+  }
+}

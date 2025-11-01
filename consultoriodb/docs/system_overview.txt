@@ -1,0 +1,93 @@
+Proyecto: ConsultorioDB - Resumen del sistema
+
+1) Propósito general
+Este sistema es una aplicación web PHP para gestionar un consultorio odontológico: usuarios, 
+pacientes, citas, presupuestos y finanzas. Está estructurado en un front controller que recibe 
+la ruta (?r=...) y despacha a controladores que cargan vistas y modelos.
+
+2) Estructura principal (carpetas y archivos relevantes)
+- public/
+  - index.php         -> Front controller (punto de entrada). Lee ?r= y ejecuta controladores o 
+  incluye vistas.
+
+- config/
+  - database.php      -> Configuración de conexión (si usa DB). Asegurarse de las credenciales.
+- src/
+  - Controller/
+    - BaseController.php   -> Métodos comunes para renderizar vistas y utilidades.
+    - AuthController.php   -> Login, logout y autenticación.
+    - HomeController.php   -> Dashboard y métricas.
+    - ... otros controladores (PatientsController, UsersController, AppointmentsController, etc.)
+  - Model/
+    - Database.php         -> Capa de acceso a datos (PDO o abstracción).
+    - Patient.php, Appointment.php, etc. -> Lógica de acceso y consultas.
+  - View/
+    - login.php, home.php, ... -> Plantillas/HTML que muestran la UI.
+    - privacy-policy.php, forgot.php, reset.php -> Vistas relacionadas a privacidad y recuperación.
+- data/
+  - users.json            -> (en este proyecto) almacenamiento simple de usuarios si no hay BD.
+  - password_resets.json  -> tokens temporales para recuperación de contraseña.
+- scripts/
+  - seed_admin.php        -> Script para crear un usuario administrador inicial.
+- docs/
+  - system_overview.txt   -> ESTE ARCHIVO: documentación del sistema.
+
+3) Flujo de petición (resumen)
+- Cliente accede a: http://localhost/consultoriodb/?r=login (por ejemplo).
+- public/index.php lee $_GET['r'] y hace switch para instanciar el controlador o incluir la vista correspondiente.
+- El controlador (p. ej. AuthController) realiza lógica (validación de credenciales) y suele 
+llamar a BaseController->render('view', $data) para mostrar la vista.
+- Las vistas en src/View contienen HTML + PHP para mostrar formularios y respuestas.
+
+4) Recuperación de contraseña (flujo implementado)
+- Usuario solicita recuperación: navega a ?r=forgot.
+- forgot.php procesa POST:
+  - Valida formato de email.
+  - Si el email existe en data/users.json (no revela si existe; responde genérico).
+  - Genera token seguro (random_bytes), guarda en data/password_resets.json con expiración (p. ej. +1h).
+  - Intenta enviar mail; en entorno local muestra el enlace de prueba en pantalla.
+- Usuario abre enlace: ?r=reset&token=TOKEN
+  - reset.php valida token (existe y no expirado).
+  - Permite ingresar nueva contraseña (mínimo 8 chars) y la guarda con password_hash en data/users.json.
+  - El token se elimina de password_resets.json para evitar reutilización.
+
+5) ¿Por qué está estructurado así?
+- Front controller (public/index.php): centraliza rutas, facilita control de acceso y registro.
+- Separación MVC mínima: Controllers (lógica), Models (datos) y Views (presentación) para mantener código organizado.
+- Uso de data/*.json: solución simple para persistencia ligera sin base de datos completa; útil en prototipos o entornos pequeños.
+- Scripts independientes (seed_admin) permiten inicializar datos sin UI.
+
+6) Archivos que debes revisar/ajustar
+- public/index.php: asegura que tenga rutas para ?r=forgot, ?r=reset, ?r=privacy-policy (ya configurado).
+- src/View/forgot.php y reset.php: contienen lógica y vistas auto-contenidas — comprobar rutas construidas al generar enlaces (deben apuntar a ?r=reset&token=...).
+- data/users.json y data/password_resets.json: deben existir y PHP debe tener permisos de escritura.
+- config/database.php y src/Model/Database.php: si vas a usar base de datos real, configura credenciales y adapta modelos.
+
+7) Permisos y problemas comunes
+- Asegúrate que Apache/PHP tenga permiso de escritura en c:\xampp\htdocs\consultoriodb\data (chmod/chown en sistemas *nix; en Windows comprobar permisos NTFS).
+- Si al abrir ?r=forgot recibes "archivo no existe", revisa public/index.php para que incluya la vista o el controller que maneja esa ruta (el router usa require_once).
+- Si el correo no llega en localhost, verás el enlace de prueba en la página — en producción configura SMTP y elimina la visualización pública del enlace.
+- Tokens: si se reutilizan o no se eliminan, puedes crear vulnerabilidades; el código actual borra el token tras usarlo y establece expiración.
+
+8) Cómo probar paso a paso (recomendado)
+1. Verificar archivos: public/index.php, src/View/login.php, src/View/forgot.php, src/View/reset.php, data/*.json.
+2. Asegurar permisos de data/ (escritura).
+3. Abrir: http://localhost/consultoriodb/?r=login
+4. Click en "¿Olvidó su contraseña?" -> ?r=forgot
+5. Enviar email de usuario (ej. admin@consultorio.local). Copiar el enlace de prueba si aparece.
+6. Abrir enlace -> ?r=reset&token=...
+7. Establecer nueva contraseña y verificar que data/users.json contiene password_hash.
+8. Iniciar sesión con auth (si AuthController usa users.json o la BD, verificar consistencia).
+
+9) Extensiones y mejoras sugeridas
+- Mover la lógica POST de recuperación a un AuthController para separar presentación y lógica.
+- Usar base de datos real (MySQL) en lugar de JSON para escalabilidad.
+- Añadir logs (archivo de log) para errores y envíos de correo.
+- Configurar envío SMTP seguro y ocultar el enlace de prueba en producción.
+- Implementar CSRF tokens en formularios sensibles si aún no están en todas las vistas.
+
+10) Contacto y próximos pasos
+- Si quieres que reorganice la lógica a controllers (mover forgot/reset a AuthController) lo hago y actualizo public/index.php.
+- Si aparece algún error concreto (mensaje exacto o captura), pégalo y lo corroboro: revisaré rutas, include paths y permisos.
+
+Fin del documento.

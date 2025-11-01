@@ -1,0 +1,102 @@
+@import url('base.css');
+@import url('navbar.css');
+
+/* NAVBAR: reglas críticas definidas globalmente para garantizar apariencia idéntica en todas las vistas */
+.main-nav{
+	background:linear-gradient(90deg, rgba(142, 85, 216, 0.844), rgba(121, 75, 214, 0.745));
+	padding:14px 18px;
+	border-radius:12px;
+	margin-bottom:18px;
+	box-shadow:0 6px 18px rgba(16,24,40,0.04);
+	overflow:visible;
+}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.nav-list, .nav-list ul{margin:0;padding:0}
+.nav-item{position:relative;transition:transform 140ms ease,color 140ms ease}
+.nav-pill{
+	display:inline-block;
+	color:#222;
+	text-decoration:none;
+	padding:10px 14px;
+	border-radius:10px;
+	background:rgba(255,255,255,0.94);
+	font-weight:600;
+	box-shadow:0 6px 14px rgba(16,24,40,0.04);
+	transition:transform 140ms ease,box-shadow 140ms ease,color 140ms ease;
+}
+.nav-pill:hover{
+	transform:translateY(-3px);
+	box-shadow:0 10px 26px rgba(16,24,40,0.08);
+	color:var(--violet);
+}
+.sub-list{
+	position:absolute;
+	left:0;
+	top:calc(100% + 8px);
+	background:var(--card);
+	border-radius:10px;
+	padding:6px;
+	box-shadow:0 10px 30px rgba(10,12,20,0.08);
+	opacity:0;
+	visibility:hidden;
+	transform:translateY(-6px) scale(0.98);
+	transition:opacity 180ms ease,transform 180ms ease,visibility 180ms;
+	min-width:200px;
+	list-style:none;
+	z-index:60;
+}
+.sub-list li{padding:0;list-style:none}
+.sub-list li a{color:#333;display:block;transition:background-color 140ms ease,color 140ms ease;padding:10px 12px;border-radius:8px}
+.sub-list li a:hover{background:rgba(122,75,214,0.06);color:var(--violet)}
+.nav-item.has-sub:hover .sub-list{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+
+@media (max-width:760px){
+	.nav-list{flex-wrap:wrap;gap:8px}
+	.main-nav{padding:12px}
+}
+
+/* Forzar apariencia de la barra de navegación sobre estilos de módulos (ej. patients.css) */
+.main-nav .nav-pill{
+	/* mayor especificidad y fuerza para evitar overrides accidentales */
+	background: rgba(255,255,255,0.94) !important;
+	color: #222 !important;
+	box-shadow: 0 6px 14px rgba(16,24,40,0.04) !important;
+	padding: 10px 14px !important;
+	border-radius: 10px !important;
+}
+.main-nav .nav-pill:hover{
+	color: var(--violet) !important;
+	transform: translateY(-3px) !important;
+	box-shadow:0 10px 26px rgba(16,24,40,0.08) !important;
+}
+
+
+
+/* Legacy small helpers (if any) */
+.muted{color:var(--muted);font-size:13px}
+
+/* Estilos globales definitivos para acciones y buscador (fallback si no carga el módulo) */
+.action-btn { display:inline-flex; align-items:center; gap:8px; }
+.action-btn svg{display:inline-block;vertical-align:middle;margin-right:6px}
+.action-btn span{font-weight:600}
+.action-view { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: #fff; border: none; box-shadow: 0 8px 24px rgba(106,31,184,0.18); }
+.action-view:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(106,31,184,0.22); }
+.action-edit { background:#fff; color: var(--color-gradient-start); border:1px solid rgba(106,31,184,0.10); box-shadow:0 6px 14px rgba(16,24,40,0.04); }
+.action-edit:hover { background: rgba(106,31,184,0.06); color: var(--color-gradient-start); transform: translateY(-2px); }
+.action-delete { background:#fff; color:#c93b3b; border:1px solid rgba(220,53,69,0.12); box-shadow:0 6px 14px rgba(16,24,40,0.04); }
+.action-delete:hover { background: rgba(239,90,90,0.06); color:#b53a3a; transform: translateY(-2px); }
+.action-btn:focus { outline:3px solid rgba(15,98,254,0.12); outline-offset:3px }
+
+.patients-search .search-input { padding:10px 12px; border-radius:10px; border:1px solid #eef3fb; background:#fff; box-shadow:0 6px 18px rgba(16,24,40,0.04); transition:box-shadow .12s ease, border-color .12s ease; }
+.patients-search .search-input::placeholder { color:#a6afbf }
+.patients-search .search-input:focus { box-shadow:0 10px 30px rgba(15,98,254,0.12); border-color:var(--color-primary); outline:none }
+.patients-search .nav-pill { padding:9px 12px }
+
+/* Header / patients header consistent styling */
+.patients-header { display:flex; flex-direction:column; gap:8px; margin-bottom:12px }
+.patients-header-top { display:flex; justify-content:space-between; align-items:center }
+.search-form { display:flex; gap:8px; align-items:center; width:100% }
+.search-form .search-input { flex:1 }
+
+/* Quitar subrayado por defecto en enlaces de acciones (fallback) */
+.actions a{ text-decoration:none; color:inherit; display:inline-flex; align-items:center }

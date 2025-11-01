@@ -1,0 +1,102 @@
+/* Navbar moderno, usa variables de base.css */
+.navbar {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--elevation-2);
+    border-radius: calc(var(--border-radius-buttons) + 2px);
+    margin: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+}
+
+.navbar-left, .navbar-right { display:flex; align-items:center; gap: calc(var(--spacing-unit) * 1); }
+
+.navbar-brand { font-weight:800; color:var(--color-text-light); text-decoration:none; font-size:1.05rem; display:inline-flex; align-items:center; gap:8px; }
+
+.nav-link { display:inline-block; padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 0.75); color:var(--color-text-light); text-decoration:none; font-weight:700; border-radius: calc(var(--border-radius-buttons) - 4px); transition: background-color 0.22s ease; }
+.nav-link:hover, .nav-link.active { background-color: var(--color-primary-dark); }
+
+.user-greeting { color: rgba(255,255,255,0.95); font-weight:600; margin-right: calc(var(--spacing-unit) * 1); white-space:nowrap; }
+
+.btn-logout { background-color:#DC3545; color:var(--color-text-light); border:none; padding: calc(var(--spacing-unit) * 0.6) calc(var(--spacing-unit) * 1.2); border-radius: var(--border-radius-buttons); font-weight:700; display:inline-flex; align-items:center; gap:8px; }
+.btn-logout:hover { background-color:#C82333; }
+/* Mejorar apariencia y accesibilidad: eliminar outlines extra y asegurar prioridad visual
+   cuando el botón vive dentro de la barra superior */
+.btn-logout {
+    box-shadow: none !important;
+    outline: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.btn-logout:focus { box-shadow: 0 6px 18px rgba(200,40,55,0.18); outline: none !important; }
+.navbar { z-index: 120; }
+
+/* Forzar estilo de logout cuando el módulo tiene su propia clase .btn-logout
+   (p.ej. assets/css/modules/home.css). Usamos mayor especificidad y !important. */
+.navbar .btn-logout {
+    background-color: #DC3545 !important;
+    color: var(--color-text-light) !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(200,40,55,0.12) !important;
+}
+.navbar .btn-logout:hover { background-color: #C82333 !important; }
+
+/* Compat: mantengo clases antiguas (.main-nav, .nav-pill, .nav-list) para no romper vistas que las usan */
+.main-nav { /* alias visual similar a .navbar */ margin-bottom: 18px; }
+.nav-list { list-style:none; margin:0; padding:0; display:flex; gap:14px; align-items:center; }
+.nav-pill { display:inline-block; color:#222; text-decoration:none; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,0.94); font-weight:600; box-shadow: var(--elevation-1); transition: transform 140ms ease, box-shadow 140ms ease, color 140ms ease; }
+.nav-pill:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(16,24,40,0.08); color: var(--color-primary); }
+
+.nav-item { position: relative; }
+.sub-list {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 12px 30px rgba(10,12,20,0.08);
+    border: 1px solid var(--color-border);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.99);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+    min-width: 220px;
+    list-style: none;
+    z-index: 120;
+}
+.nav-item.has-sub:hover .sub-list,
+.nav-item.has-sub:focus-within .sub-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.sub-list li { padding: 0; list-style: none; }
+.sub-list li a.sub-item {
+    color: var(--color-text-dark);
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+.sub-list li a.sub-item:hover {
+    background: rgba(138,43,226,0.06);
+    color: var(--color-primary-dark);
+}
+
+/* Indicator chevron for parents with submenu */
+.has-sub > .nav-link::after {
+    content: '▾';
+    margin-left: 8px;
+    font-size: 0.78rem;
+    opacity: 0.95;
+}
+
+@media (max-width:760px) {
+    .nav-list { flex-wrap:wrap; gap:8px; }
+    .navbar { padding: 12px; }
+}

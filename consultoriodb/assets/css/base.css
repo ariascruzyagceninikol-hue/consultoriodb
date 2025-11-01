@@ -1,0 +1,257 @@
+:root {
+    --color-primary: #8A2BE2; /* Morado claro del sistema */
+    --color-primary-dark: #6A1FB8; /* Tono más oscuro para hover/activos */
+    --color-gradient-start: #7B3FE4;
+    --color-gradient-end: #6A2BD8;
+    --violet: var(--color-gradient-start);
+    --purple: var(--color-gradient-end);
+    --color-text-light: #FFFFFF; /* Texto para fondos oscuros */
+    --color-text-dark: #2E2E2E; /* Texto para fondos claros */
+    --color-bg-light: #F8F9FA; /* Fondo general claro */
+    --color-border: #CED4DA; /* Color de borde general */
+    --font-family-primary: 'Inter', 'Arial', sans-serif; /* Fuente profesional */
+    --border-radius-buttons: 8px; /* Radio de borde para botones */
+    --spacing-unit: 8px; /* Unidad de espaciado */
+    --elevation-1: 0 2px 6px rgba(0,0,0,0.08);
+    --elevation-2: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Global reset and base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    margin: 0;
+    font-family: var(--font-family-primary);
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+}
+
+/* Contenedor principal (tarjeta del sistema) */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 28px auto;
+    background: #FFFFFF;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--elevation-1);
+}
+
+/* Tablas y tipografías */
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { padding:10px 12px; border-bottom:1px solid #EEF2F6; text-align:left; }
+h1 { margin-top:0; }
+.muted { color: rgba(46,46,46,0.6); font-size:13px; }
+
+/* -------------------------
+   Botones globales
+   ------------------------- */
+button,
+input[type="submit"],
+a.btn,
+.btn,
+.action-btn,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    user-select: none;
+}
+
+/* Botón primario - estilo EXACTO solicitado (Ver en tabla) */
+.btn--primary,
+.btn-primary,
+.action-view {
+    background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
+    color: var(--color-text-light);
+    border: none;
+    box-shadow: 0 8px 24px rgba(106,31,184,0.18);
+}
+.btn--primary:hover,
+.btn-primary:hover,
+.action-view:hover,
+.btn--primary:focus,
+.btn-primary:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(106,31,184,0.22);
+}
+
+/* Botón secundario / editar - blanco con texto morado y borde sutil */
+.btn--secondary,
+.action-edit,
+.btn--outline {
+    background: #fff;
+    color: var(--color-gradient-start);
+    border: 1px solid rgba(106,31,184,0.10);
+    box-shadow: 0 6px 14px rgba(16,24,40,0.04);
+}
+.action-edit:hover,
+.btn--secondary:hover,
+.btn--outline:hover {
+    background: rgba(106,31,184,0.06);
+}
+
+/* Botón de peligro / eliminar */
+.btn--danger,
+.action-delete {
+    background: #fff;
+    color: #DC3545;
+    border: 1px solid rgba(220,53,69,0.12);
+    box-shadow: 0 6px 14px rgba(16,24,40,0.04);
+}
+.action-delete:hover,
+.btn--danger:hover { background: rgba(220,53,69,0.06); }
+
+/* Botón Crear/Registrar en header: blanco con sombra (pill) */
+.btn-create {
+    background: #fff;
+    color: var(--color-text-dark);
+    border: 1px solid rgba(16,24,40,0.04);
+    padding: 10px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+    font-weight: 700;
+}
+.btn-create:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(16,24,40,0.08); }
+
+/* Disabled */
+button[disabled],
+.btn[disabled],
+.action-btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Botón Crear Nuevo */
+.content-header { display:flex; align-items:center; justify-content:space-between; gap: calc(var(--spacing-unit) * 1); margin-bottom: calc(var(--spacing-unit) * 1.5); }
+.btn-create { background-color: var(--color-primary); color: var(--color-text-light); border-color: var(--color-primary); font-weight:700; min-width:150px; text-transform:uppercase; letter-spacing:0.6px; padding: calc(var(--spacing-unit) * 0.9) calc(var(--spacing-unit) * 1.6); display:inline-flex; align-items:center; gap: calc(var(--spacing-unit) * 0.6); border-radius: calc(var(--border-radius-buttons) + 2px); box-shadow: 0 3px 8px rgba(106,31,184,0.12); }
+.btn-create:hover { background-color: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+
+/* Navbar utilities (en caso de que algunos módulos dependan de estas clases) */
+.nav-pill { display:inline-block; color: #222; text-decoration:none; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,0.94); font-weight:600; box-shadow:0 6px 14px rgba(16,24,40,0.04); transition:transform 140ms ease,box-shadow 140ms ease,color 140ms ease }
+.nav-pill:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(16,24,40,0.08); color: var(--color-primary); }
+
+/* Card utility */
+.card { background: #fff; border: 1px solid var(--color-border); border-radius: 10px; padding: calc(var(--spacing-unit) * 1.25); box-shadow: var(--elevation-1); }
+
+/* Tarjeta: se elimina la franja izquierda por defecto (se mantenía estética pero causa problemas)
+   Cambiamos el espacio lateral a un valor neutro y ocultamos cualquier pseudo-elemento ::before usado
+   para las franjas. Si se quiere volver a usar una franja, crear una clase explícita y añadirla.
+*/
+.card {
+    position: relative;
+    padding-left: calc(var(--spacing-unit) * 1.25); /* padding estándar sin franja */
+    overflow: visible;
+}
+.card::before {
+    /* Ocultamos la franja globalmente para no romper la UI existente */
+    display: none !important;
+    content: none !important;
+}
+
+/* Variantes de color para compatibilidad: aseguramos que no se muestren por defecto */
+.card--accent-violet::before,
+.card--accent-yellow::before,
+.card--accent-orange::before,
+.card--accent-green::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Mantener clase para compatibilidad si algún módulo la solicita explícitamente */
+.card.card--no-stripe::before { display: none !important; }
+
+/* Forzar texto blanco en botones morado (asegura contraste: letras blancas sobre fondo morado) */
+.btn--primary,
+.btn-primary,
+.btn-create,
+.action-view {
+    color: var(--color-text-light) !important;
+}
+
+/* Page header / title layout: unifica el aspecto de las páginas principales
+   .page-top contiene el título a la izquierda y una descripción breve a la derecha.
+   En pantallas pequeñas se apilan verticalmente. */
+.page-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--spacing-unit) * 2);
+    margin-bottom: calc(var(--spacing-unit) * 2.5);
+}
+.page-top .page-title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    line-height: 1.05;
+}
+.page-top .page-desc {
+    max-width: 420px;
+    color: rgba(46,46,46,0.65);
+    font-size: 15px;
+    text-align: right;
+    margin-top: 6px;
+}
+
+/* Asegurar consistencia en tablas: cabeceras y celdas */
+.table thead th {
+    background: #FBFCFD;
+    color: rgba(46,46,46,0.8);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 16px 18px;
+}
+.table tbody td { padding: 16px 18px; }
+
+/* Alinea el botón de Crear/Registrar a la derecha en desktop si está dentro de .content-header */
+.content-header { display:flex; align-items:center; justify-content:space-between; gap: calc(var(--spacing-unit) * 1); margin-bottom: calc(var(--spacing-unit) * 1.5); }
+.content-header .left { display:flex; align-items:center; gap: 12px; }
+.content-header .right { display:flex; align-items:center; gap: 12px; }
+
+/* Compatibilidad automática: si una vista usa la estructura antigua
+   <div class="content-header"><div><h1>Title</h1><p class="muted">Desc</p></div><div>button</div></div>
+   transformamos visualmente ese markup para que el título quede a la izquierda
+   y la descripción breve (.muted) aparezca a la derecha como .page-desc.
+   Esto evita editar las vistas una por una. */
+.content-header { position: relative; align-items: flex-start; }
+.content-header > div:first-child { flex: 1 1 auto; }
+.content-header > div:first-child h1 { margin: 0; font-size: 36px; font-weight: 700; color: var(--color-text-dark); line-height: 1.05; }
+.content-header > div:first-child p.muted {
+    /* flujo normal: colocamos la descripción debajo del título para evitar
+       solapamientos con botones a la derecha. Si se desea la descripción a la
+       derecha, usar la clase .page-top explícita en la vista. */
+    position: static;
+    max-width: 640px;
+    text-align: left;
+    color: rgba(46,46,46,0.65);
+    font-size: 15px;
+    margin: 6px 0 0 0;
+}
+
+/* Si la página ya usa .page-top no interferimos (más específico) */
+.page-top .page-desc { position: static; text-align: right; }
+
+@media (max-width: 780px) {
+    .content-header > div:first-child p.muted { position: static; text-align: left; margin-top: 8px; }
+    .content-header { align-items: stretch; }
+}
+
+/* Responsive helpers */
+@media (max-width: 780px) {
+    .content-header { flex-direction: column; align-items: stretch; gap: 10px; }
+    .btn-create { width: 100%; justify-content: center; }
+}
